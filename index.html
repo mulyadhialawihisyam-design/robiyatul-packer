@@ -10,7 +10,6 @@
             --primary: #0054a6; 
             --primary-dark: #002d59;
             --accent-red: #ed1c24;
-            /* Update BG: Putih ke Biru Muda */
             --bg-gradient: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
             --glass: rgba(255, 255, 255, 0.95);
             --text-main: #102a43;
@@ -32,23 +31,15 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
 
-        /* --- DESAIN TEKS WELCOME BARU --- */
         .welcome-text {
-            font-size: 32px;
-            font-weight: 800;
+            font-size: 32px; font-weight: 800;
             background: linear-gradient(to right, #0054a6, #ed1c24);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            letter-spacing: -1px;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px; letter-spacing: -1px;
             animation: float 3s ease-in-out infinite;
         }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-        /* SECTION 1: SECRET GATE (TOGGLE 3D) */
         #secret-gate { text-align: center; }
         .toggle-track {
             width: 160px; height: 80px; background: #ffffff; border-radius: 50px;
@@ -69,23 +60,26 @@
         .active-gate .emoji-3d { left: 87px; transform: rotate(360deg); }
         .active-gate .mouth { border-top: 0px solid transparent; border-bottom: 4px solid #444; margin-top: -8px; }
 
-        /* SECTION 2: LOGIN CARD */
         .logo-box { font-size: 24px; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: inline-block; }
         .logo-jakarta { color: var(--primary); }
         .logo-notebook { color: var(--accent-red); }
         .login-card { background: var(--glass); padding: 40px; width: 380px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); text-align: center; border: 1px solid white; }
         input { width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 12px; border: 2px solid #e2e8f0; outline: none; background: #f8fafc; }
 
-        /* TRUCK ANIMATION */
-        .truck-stage { position: relative; width: 150px; height: 80px; margin: 0 auto; }
-        .truck { position: relative; width: 70px; height: 35px; background: var(--primary); border-radius: 4px; animation: truckMove 1.5s infinite alternate ease-in-out; z-index: 2; }
-        .truck::after { content: ''; position: absolute; right: -18px; bottom: 0; width: 22px; height: 25px; background: var(--primary-dark); border-radius: 0 8px 2px 2px; }
-        .smoke-container { position: absolute; left: -15px; bottom: 5px; }
-        .smoke { position: absolute; width: 10px; height: 10px; background: #cbd5e0; border-radius: 50%; opacity: 0; animation: smokeRise 1.2s infinite; }
-        @keyframes truckMove { from { transform: translateX(-15px); } to { transform: translateX(15px); } }
-        @keyframes smokeRise { 0% { transform: scale(0.5) translate(0, 0); opacity: 0; } 20% { opacity: 0.8; } 100% { transform: scale(2.5) translate(-40px, -30px); opacity: 0; } }
+        #loading {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; z-index: 100;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .loading-container { text-align: center; }
+        .loading-gif { width: 150px; height: auto; margin-bottom: 20px; border-radius: 20px; }
+        .loading-text { 
+            color: var(--primary); font-weight: 800; font-size: 14px; 
+            letter-spacing: 2px; text-transform: uppercase; 
+            animation: pulse 1.5s infinite; 
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
 
-        /* DASHBOARD */
         #dashboard { width: 95%; max-width: 420px; border-radius: 35px; background: var(--glass); box-shadow: 0 30px 60px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid white; }
         #dashboard.expanded { max-width: 950px; }
         .db-flex { display: flex; flex-direction: column; }
@@ -96,7 +90,6 @@
         .main-content { padding: 0; max-height: 0; opacity: 0; overflow: hidden; background: white; }
         #dashboard.expanded .main-content { padding: 40px; max-height: 2000px; opacity: 1; flex: 1; }
 
-        /* STATS GRID */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 25px; }
         .stat-card { padding: 15px 10px; border-radius: 18px; border: 1px solid rgba(0,0,0,0.05); text-align: center; }
         .grad-blue { background: var(--grad-blue); border-bottom: 4px solid #0054a6; }
@@ -146,14 +139,10 @@
     </section>
 
     <section id="loading" class="hidden">
-        <div class="truck-stage">
-            <div class="smoke-container"><div class="smoke"></div><div class="smoke"></div><div class="smoke"></div></div>
-            <div class="truck">
-                <div style="position:absolute; bottom:-4px; left:8px; width:10px; height:10px; background:#333; border-radius:50%; border:2px solid white;"></div>
-                <div style="position:absolute; bottom:-4px; right:8px; width:10px; height:10px; background:#333; border-radius:50%; border:2px solid white;"></div>
-            </div>
+        <div class="loading-container">
+            <img src="https://media.giphy.com/media/TjIKCHXKgJGSI/giphy.gif" class="loading-gif" alt="Loading...">
+            <div class="loading-text">Synchronizing Data...</div>
         </div>
-        <p style="margin-top:20px; font-weight:700; color:var(--primary); letter-spacing:1px;">SYNCHRONIZING DATA...</p>
     </section>
 
     <section id="dashboard" class="hidden">
@@ -197,13 +186,11 @@
     </section>
 
     <script>
-        // UPDATE API URL
         const apiUrl = 'https://script.google.com/macros/s/AKfycbyi0j91sgQzPKh3x97mAi7DzaiKGldWCMiAFjsC1o8m916vnZnwsabxhL8GDFb6u-Zw/exec';
 
         function unlockSecret(el) {
             const gate = document.getElementById('secret-gate');
             const loginSection = document.getElementById('login');
-            
             gate.classList.add('active-gate');
             setTimeout(() => {
                 gate.classList.add('fade-out');
@@ -219,7 +206,6 @@
             const u = document.getElementById('user').value.trim();
             const p = document.getElementById('pass').value.trim();
 
-            // UPDATE USER & PASSWORD
             if (u === 'Robiyatul.A' && p === 'Ahdawiyah') {
                 document.getElementById('login').classList.add('fade-out');
                 
@@ -232,54 +218,65 @@
                         const response = await fetch(apiUrl);
                         const data = await response.json();
                         
-                        // Cari data yang namanya mengandung Robiyatul
+                        // Sesuai JSON: "Nama Karyawan "
                         const emp = data.find(item => 
                             item["Nama Karyawan "] && item["Nama Karyawan "].toLowerCase().includes("robiyatul")
                         );
 
                         if (emp) {
-                            document.getElementById('namaKaryawan').textContent = emp["Nama Karyawan "] || 'User';
-                            document.getElementById('lamaKerja').textContent = emp["Lama bekerja "] || '-';
-                            document.getElementById('profileImg').src = emp.Foto || 'https://i.imgur.com/jcvZb5d.jpeg';
-                            document.getElementById('masuk').textContent = emp.Masuk || 0;
-                            document.getElementById('sakit').textContent = emp.Sakit || 0;
-                            document.getElementById('izin').textContent = emp["izin "] || 0;
-                            document.getElementById('alpa').textContent = emp.Alpa || 0;
+                            // MAPPING SESUAI JSON EXACT
+                            document.getElementById('namaKaryawan').textContent = emp["Nama Karyawan "];
+                            document.getElementById('lamaKerja').textContent = emp["Lama bekerja "];
+                            document.getElementById('profileImg').src = emp.Foto;
+                            document.getElementById('masuk').textContent = emp.Masuk;
+                            document.getElementById('sakit').textContent = emp.Sakit;
+                            document.getElementById('izin').textContent = emp["izin "]; // Pakai spasi di akhir sesuai JSON
+                            document.getElementById('alpa').textContent = emp.Alpa;
+                            
                             document.getElementById('acvM').textContent = (emp.Acv_M * 100).toFixed(2) + '%';
                             document.getElementById('acvD').textContent = (emp.Acv_D * 100).toFixed(2) + '%';
-                            document.getElementById('rank').textContent = emp.Rank || '-';
-                            document.getElementById('fee').textContent = 'Rp' + (emp["fee "] || 0).toLocaleString('id-ID');
-                            document.getElementById('komplain').textContent = (emp.kasus || 0) + ' Kasus';
+                            document.getElementById('rank').textContent = emp.Rank;
+
+                            // FIX FEE & KASUS (Mapping ke properti "fee " dan "kasus")
+                            const rawFee = emp["fee "] || 0; // Menggunakan "fee " dengan spasi
+                            document.getElementById('fee').textContent = 'Rp' + Math.floor(rawFee).toLocaleString('id-ID');
+                            
+                            const rawKasus = emp["kasus"] || 0; // Menggunakan "kasus" huruf kecil
+                            document.getElementById('komplain').textContent = rawKasus + ' Kasus';
 
                             setTimeout(() => {
                                 document.getElementById('loading').classList.add('fade-out');
                                 setTimeout(() => {
                                     document.getElementById('loading').classList.add('hidden');
-                                    document.getElementById('dashboard').classList.remove('hidden');
-                                    document.getElementById('dashboard').classList.add('fade-in');
+                                    const db = document.getElementById('dashboard');
+                                    db.classList.remove('hidden');
+                                    db.classList.add('fade-in');
                                 }, 800);
-                            }, 1800);
+                            }, 1500);
+
                         } else {
-                            alert("Data tidak ditemukan di database!");
+                            alert('Data tidak ditemukan!');
                             location.reload();
                         }
                     } catch (error) {
-                        alert("Gagal koneksi ke server!");
+                        alert('Error koneksi!');
                         location.reload();
                     }
                 }, 800);
             } else {
-                alert('Username atau Password salah!');
+                alert('Login Gagal!');
             }
         }
 
         function toggleDetails() {
             const db = document.getElementById('dashboard');
+            const hint = document.getElementById('hintText');
             db.classList.toggle('expanded');
-            document.getElementById('hintText').textContent = db.classList.contains('expanded') ? "KLIK FOTO UNTUK SEMBUNYIKAN" : "KLIK FOTO UNTUK DETAIL";
+            hint.textContent = db.classList.contains('expanded') ? "KLIK FOTO UNTUK TUTUP DETAIL" : "KLIK FOTO UNTUK DETAIL";
+            hint.style.background = db.classList.contains('expanded') ? "rgba(237, 28, 36, 0.3)" : "rgba(255, 255, 255, 0.1)";
         }
 
-        function logout() { location.reload(); }
+        function logout() { if (confirm('Keluar?')) location.reload(); }
     </script>
 </body>
 </html>
